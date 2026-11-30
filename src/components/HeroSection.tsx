@@ -16,7 +16,7 @@ const galleryImages = [
     src: '/assets/gallary/engagement-selfie.png',
     title: 'Cherished Moments',
     tamilTitle: 'மகிழ்ச்சியான தருணங்கள்',
-  },{
+  }, {
     src: '/assets/gallary/engagement-portrait.png',
     title: 'Engagement Portrait',
     tamilTitle: 'நிச்சயதார்த்த தருணம்',
@@ -26,7 +26,12 @@ const galleryImages = [
     title: 'A Coffee date',
     tamilTitle: 'ஒரு காஃபி டேட்',
   },
-  
+  {
+    src: '/assets/gallary/our-version-of-modha-rathiri.png',
+    title: 'Our Version of Modha Rathiri',
+    tamilTitle: 'எங்களின் தருணம்',
+  },
+
 ];
 
 export const HeroSection: React.FC = () => {
@@ -400,8 +405,8 @@ export const HeroSection: React.FC = () => {
                     setCurrentGalleryIndex(idx);
                   }}
                   className={`transition-all duration-300 rounded-full cursor-pointer ${currentGalleryIndex === idx
-                      ? 'w-7 h-2 bg-gradient-to-r from-[#8C4A15] to-[#C68A4C] shadow-xs'
-                      : 'w-2 h-2 bg-[#C68A4C]/45 hover:bg-[#C68A4C]'
+                    ? 'w-7 h-2 bg-gradient-to-r from-[#8C4A15] to-[#C68A4C] shadow-xs'
+                    : 'w-2 h-2 bg-[#C68A4C]/45 hover:bg-[#C68A4C]'
                     }`}
                   aria-label={`Go to slide ${idx + 1}`}
                 />
@@ -499,7 +504,12 @@ export const HeroSection: React.FC = () => {
                 <p className="font-cinzel text-sm sm:text-base font-bold text-[#381F0D]">
                   {galleryImages[currentGalleryIndex].title}
                 </p>
-                <p className="font-cormorant text-xs text-[#8C4A15] font-semibold">
+                {galleryImages[currentGalleryIndex].tamilTitle && (
+                  <p className="font-tamil text-xs text-[#5C2D0C] font-medium mt-0.5">
+                    {galleryImages[currentGalleryIndex].tamilTitle}
+                  </p>
+                )}
+                <p className="font-cormorant text-xs text-[#8C4A15] font-semibold mt-0.5">
                   Photo {currentGalleryIndex + 1} of {galleryImages.length}
                 </p>
               </div>

@@ -170,7 +170,6 @@ export const weddingConfig: WeddingConfig = {
     title: "ஸ்ரீ அனுமன் இதயத்தில் தெய்வீக தம்பதியர்",
     tamilTitle: "ராம பக்தன் ஸ்ரீ அனுமன் ஆசி",
     subtitle: "Ajay as Lord Hanuman Revealing the Couple in His Heart",
-    video: "/assets/images/ajay-hanuman.mp4",
     image: "/assets/images/ajay-hanuman.gif",
     gif: "/assets/images/ajay-hanuman.gif",
     caption:

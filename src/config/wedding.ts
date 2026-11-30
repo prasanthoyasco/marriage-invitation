@@ -169,7 +169,6 @@ export const weddingConfig: WeddingConfig = {
     title: "Divine Couple in the Heart of Lord Hanuman",
     tamilTitle: "Blessings of Devotee Lord Hanuman",
     subtitle: "Ajay as Lord Hanuman Revealing the Couple in His Heart",
-    video: "/assets/images/ajay-hanuman.mp4",
     image: "/assets/images/ajay-hanuman.gif",
     gif: "/assets/images/ajay-hanuman.gif",
     caption:

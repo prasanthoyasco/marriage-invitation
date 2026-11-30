@@ -165,7 +165,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
               <span className="text-xs uppercase tracking-[0.2em] font-cormorant font-bold text-[#8C4A15]">
                 Ceremony 0{index + 1}
               </span>
-              <span className="text-[11px] font-tamil text-[#7A3E10] font-medium mt-0.5">
+              <span className="text-[11px] font-tamil text-[#7A3E10] font-medium my-2.5">
                 நிகழ்வு 0{index + 1}
               </span>
             </div>
@@ -174,7 +174,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
             <h3 className="font-cinzel text-2xl sm:text-3xl lg:text-4xl font-bold mb-1 tracking-wide text-[#381F0D] drop-shadow-sm">
               {event.title}
             </h3>
-            <span className="font-tamil text-xs sm:text-sm text-[#8C4A15] font-semibold block mb-3">
+            <span className="font-tamil text-xs sm:text-sm text-[#8C4A15] font-semibold block my-3">
               {isReception ? 'வரவேற்பு விழா & இன்னிசை இரவு' : 'சுப முகூர்த்தம் & மாங்கல்ய தாரணம்'}
             </span>
 
@@ -184,7 +184,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
                 <p className="font-cormorant text-sm sm:text-base text-[#381F0D] font-bold italic">
                   "Together as one in sacred vows, bound by love and divine blessings."
                 </p>
-                <p className="font-tamil text-xs text-[#7A2508] font-medium mt-0.5">
+                <p className="font-tamil text-xs text-[#7A2508] font-medium mt-2">
                   "மாங்கல்யம் தந்துனானேன மம ஜீவன ஹேதுனா • கண்டே பத்னாமி சுபகே சஞ்சீவ சரதசதம்"
                 </p>
               </div>
@@ -195,7 +195,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
                 <p className="font-cormorant text-sm sm:text-base text-[#381F0D] font-bold italic">
                   "An evening of melody, celebration, and joy to welcome the newlyweds."
                 </p>
-                <p className="font-tamil text-xs text-[#7A2508] font-medium mt-0.5">
+                <p className="font-tamil text-xs text-[#7A2508] font-medium mt-2">
                   "இன்னிசை முழங்க, இருமனம் மகிழ நடைபெறும் ஆனந்த வரவேற்பு விழா"
                 </p>
               </div>

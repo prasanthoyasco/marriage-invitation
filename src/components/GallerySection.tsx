@@ -57,6 +57,14 @@ export const GallerySection: React.FC = () => {
       className: 'md:col-span-6',
       aspect: 'aspect-[16/10]',
     },
+    {
+      id: 'g6',
+      src: '/assets/gallary/our-version-of-modha-rathiri.png',
+      alt: 'Our Version of Modha Rathiri',
+      caption: 'Our special beginning',
+      className: 'md:col-span-12',
+      aspect: 'aspect-[16/9]',
+    },
   ];
 
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);

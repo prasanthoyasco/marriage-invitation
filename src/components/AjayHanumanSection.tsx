@@ -1,45 +1,17 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { Sparkles, RotateCcw } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
 import { weddingConfig } from '../config/wedding';
 
 export const AjayHanumanSection: React.FC = () => {
   const { devotionalBlessing } = weddingConfig;
-  const [hasVideoEnded, setHasVideoEnded] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const isInView = useInView(containerRef, { once: false, amount: 0.3 });
 
   if (!devotionalBlessing.enabled) return null;
 
-  const videoSrc = devotionalBlessing.video || '/assets/images/ajay-hanuman.mp4';
   const gifSrc = devotionalBlessing.gif || devotionalBlessing.image || '/assets/images/ajay-hanuman.gif';
 
-  // Play video whenever the section scrolls into view (if not yet ended)
-  useEffect(() => {
-    if (isInView && videoRef.current && !hasVideoEnded) {
-      videoRef.current.muted = true;
-      videoRef.current.play().catch(() => {
-        // Fallback to gif if autoplay is blocked by browser policy
-        setHasVideoEnded(true);
-      });
-    }
-  }, [isInView, hasVideoEnded]);
-
-  const handleReplay = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setHasVideoEnded(false);
-    setTimeout(() => {
-      if (videoRef.current) {
-        videoRef.current.muted = true;
-        videoRef.current.currentTime = 0;
-        videoRef.current.play().catch(() => {});
-      }
-    }, 100);
-  };
-
   return (
-    <section ref={containerRef} className="py-8 md:py-32 px-4 bg-transparent relative overflow-hidden">
+    <section className="py-8 md:py-32 px-4 bg-transparent relative overflow-hidden">
       {/* Divine Radiant Golden Sun Aura */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full bg-[#D4AF37]/15 blur-3xl pointer-events-none -z-10" />
 
@@ -90,53 +62,13 @@ export const AjayHanumanSection: React.FC = () => {
         >
           {/* Temple Arch Outline */}
           <div className="relative max-w-lg mx-auto overflow-hidden rounded-2xl border-2 border-[#C68A4C]/50 shadow-xl group">
-            {/* Video or GIF of Ajay as Hanuman */}
+            {/* Animated GIF of Ajay as Hanuman */}
             <div className="aspect-[4/5] sm:aspect-[3/4] w-full bg-[#FAF4E6] relative flex items-center justify-center overflow-hidden">
-              <AnimatePresence mode="wait">
-                {!hasVideoEnded ? (
-                  <motion.video
-                    key="hanuman-video"
-                    ref={(el) => {
-                      videoRef.current = el;
-                      if (el) el.muted = true;
-                    }}
-                    src={videoSrc}
-                    playsInline
-                    muted
-                    autoPlay
-                    onEnded={() => setHasVideoEnded(true)}
-                    onError={() => setHasVideoEnded(true)}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="w-full h-full object-cover object-center select-none"
-                  />
-                ) : (
-                  <motion.img
-                    key="hanuman-gif"
-                    src={gifSrc}
-                    alt={devotionalBlessing.title}
-                    initial={{ opacity: 0, scale: 1.02 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, ease: 'easeOut' }}
-                    className="w-full h-full object-cover object-center select-none"
-                  />
-                )}
-              </AnimatePresence>
-
-              {/* Replay Video Button (visible after video finishes and gif loops) */}
-              {hasVideoEnded && (
-                <button
-                  type="button"
-                  onClick={handleReplay}
-                  className="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-full bg-[#FFFDF8]/90 hover:bg-[#C68A4C] hover:text-[#FFFDF8] text-[#5C2D0C] text-xs font-semibold border border-[#C68A4C] shadow-md flex items-center gap-1.5 transition-all cursor-pointer backdrop-blur-xs transform hover:scale-105"
-                  title="Replay Video (மீண்டும் காண)"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span className="font-cormorant text-xs font-bold uppercase tracking-wider">Replay</span>
-                </button>
-              )}
+              <img
+                src={gifSrc}
+                alt={devotionalBlessing.title}
+                className="w-full h-full object-cover object-center select-none"
+              />
 
               {/* Overlay Vignette */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
