@@ -6,7 +6,7 @@ export const Footer: React.FC = () => {
   const { footer, couple } = weddingConfig;
 
   return (
-    <footer className="py-16 sm:py-24 px-4 bg-[#F5ECD5] text-[#381F0D] text-center relative border-t-2 border-[#C68A4C]/40 overflow-hidden">
+    <footer className="py-8 sm:py-24 px-4 bg-[#F5ECD5] text-[#381F0D] text-center relative border-t-2 border-[#C68A4C]/40 overflow-hidden">
       {/* Subtle ambient light */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-32 bg-[#C68A4C]/10 blur-3xl pointer-events-none" />
 

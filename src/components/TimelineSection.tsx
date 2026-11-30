@@ -7,7 +7,7 @@ export const TimelineSection: React.FC = () => {
   const { events } = weddingConfig;
 
   return (
-    <section className="py-20 md:py-32 px-4 bg-transparent relative overflow-hidden">
+    <section className="py-8 md:py-32 px-4 bg-transparent relative overflow-hidden">
       {/* Background Soft Ornaments */}
       <div className="absolute top-10 right-10 w-96 h-96 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none -z-10" />
       <div className="absolute bottom-10 left-10 w-96 h-96 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none -z-10" />

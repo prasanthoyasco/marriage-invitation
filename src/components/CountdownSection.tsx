@@ -17,7 +17,7 @@ export const CountdownSection: React.FC = () => {
     weddingConfig.dates.displayWeddingDate || 'Monday, 8th February 2027';
 
   return (
-    <section className="py-20 sm:py-28 px-4 bg-transparent relative border-y border-[#D4AF37]/30 overflow-hidden">
+    <section className="py-8 sm:py-28 px-4 bg-transparent relative border-y border-[#D4AF37]/30 overflow-hidden">
       {/* Subtle Background Glow */}
       <div className="absolute inset-0 cinematic-grain pointer-events-none opacity-25" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none -z-10" />

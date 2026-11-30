@@ -7,7 +7,7 @@ export const ContactAjaySection: React.FC = () => {
   const { contactAjay } = weddingConfig;
 
   return (
-    <section className="py-16 md:py-24 px-4 bg-transparent relative">
+    <section className="py-8 md:py-24 px-4 bg-transparent relative">
       <div className="max-w-2xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

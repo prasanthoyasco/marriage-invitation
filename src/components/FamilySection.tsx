@@ -7,7 +7,7 @@ export const FamilySection: React.FC = () => {
   const { family, rsvp } = weddingConfig;
 
   return (
-    <section className="py-20 md:py-32 px-4 bg-transparent relative overflow-hidden border-t border-[#D4AF37]/25">
+    <section className="py-8 md:py-32 px-4 bg-transparent relative overflow-hidden border-t border-[#D4AF37]/25">
       <div className="max-w-5xl mx-auto space-y-20">
         {/* Section Intro */}
         <motion.div

@@ -75,7 +75,7 @@ export const RSVPSection: React.FC = () => {
   };
 
   return (
-    <section id="rsvp" className="py-20 md:py-28 px-4 bg-transparent relative">
+    <section id="rsvp" className="py-8 md:py-28 px-4 bg-transparent relative">
       <div className="max-w-xl mx-auto">
         {/* Header */}
         <motion.div

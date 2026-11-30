@@ -39,7 +39,7 @@ export const AjayHanumanSection: React.FC = () => {
   };
 
   return (
-    <section ref={containerRef} className="py-20 md:py-32 px-4 bg-transparent relative overflow-hidden">
+    <section ref={containerRef} className="py-8 md:py-32 px-4 bg-transparent relative overflow-hidden">
       {/* Divine Radiant Golden Sun Aura */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full bg-[#D4AF37]/15 blur-3xl pointer-events-none -z-10" />
 

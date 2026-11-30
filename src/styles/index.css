@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'TMOTAPB_Ship';
+  src: url('/assets/font/TMOTAPB_Ship.TTF') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --color-gold-primary: #B8860B;
   --color-gold-light: #F4E8D1;
@@ -19,8 +27,12 @@
   --font-garamond: "EB Garamond", serif;
   --font-arizonia: "Arizonia", cursive;
   --font-hindi: "Noto Serif Devanagari", serif;
-  --font-tamil: "Noto Serif Tamil", serif;
+  --font-tamil: "TMOTAPB_Ship", "Noto Serif Tamil", serif;
   --font-body: "Inter", -apple-system, sans-serif;
+}
+
+.font-tamil {
+  font-family: var(--font-tamil);
 }
 
 /* Base resets & typography */

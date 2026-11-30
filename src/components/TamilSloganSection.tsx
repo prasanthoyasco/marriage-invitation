@@ -7,7 +7,7 @@ export const TamilSloganSection: React.FC = () => {
   const { slogan } = weddingConfig;
 
   return (
-    <section className="py-20 md:py-28 px-4 bg-transparent relative overflow-hidden">
+    <section className="py-8 md:py-28 px-4 bg-transparent relative overflow-hidden">
       {/* Background Soft Aura */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none -z-10" />
 
@@ -24,9 +24,9 @@ export const TamilSloganSection: React.FC = () => {
             <span className="text-[#8C4A15] text-lg">🪔</span>
             <div className="h-[1px] w-16 bg-gradient-to-r from-transparent to-[#C68A4C]" />
             <div className="flex flex-col items-center">
-              <span className="font-tamil text-xs sm:text-sm text-[#7A3E10] tracking-widest font-semibold uppercase">
+              {/* <span className="font-tamil text-xs sm:text-sm text-[#7A3E10] tracking-widest font-semibold uppercase">
                 சங்கத் தமிழ் காதல் வரிகள்
-              </span>
+              </span> */}
               <span className="font-cormorant text-[11px] text-[#8C4A15] uppercase tracking-[0.25em] font-bold mt-0.5">
                 Classical Sangam Poetry
               </span>

@@ -16,7 +16,7 @@ export const ReminderSection: React.FC = () => {
   };
 
   return (
-    <section className="py-20 md:py-28 px-4 bg-transparent relative border-t border-[#D4AF37]/25">
+    <section className="py-8 md:py-28 px-4 bg-transparent relative border-t border-[#D4AF37]/25">
       <div className="max-w-3xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}

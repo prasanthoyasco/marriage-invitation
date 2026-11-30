@@ -110,8 +110,8 @@ export const weddingConfig: WeddingConfig = {
       intro: "With the Divine Blessings of Our Ancestors & Elders",
 
       elders: [
-        "Late Mr. Ramu NS & Mrs.  Punitha C",
-        "Late Mr. LATE Jeyaram & Mrs.Punithavathi S"
+        "Late Mr. Ramu NS & Ms.  Punitha C",
+        "Late Mr. Jeyaram & Ms.Punithavathi S"
       ],
 
       invitationNote:
@@ -182,9 +182,9 @@ export const weddingConfig: WeddingConfig = {
     name: "Ajay",
     tamilName: "Ajay",
     role: "Wedding Coordinator",
-    phone: "+918778614319",
-    displayPhone: "+91 87786 14319",
-    whatsappNumber: "918778614319",
+    phone: "+916369090376",
+    displayPhone: "+91 63690 90376",
+    whatsappNumber: "916369090376",
     note: "Feel free to reach out to Ajay anytime for directions, event details, accommodation, or any assistance."
   },
 
@@ -257,8 +257,8 @@ export const weddingConfig: WeddingConfig = {
     targetWhatsApp: "918778614319",
     coordinators: [
       {
-        name: "Ajay",
-        tamilName: "Ajay",
+        name: "Madhuprasath",
+        tamilName: "மதுபிரசாத் R",
         phone: "+918778614319",
         displayPhone: "+91 87786 14319",
         whatsappUrl: "https://wa.me/918778614319",

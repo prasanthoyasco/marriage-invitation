@@ -6,7 +6,7 @@ export const CoupleSection: React.FC = () => {
   const { invocation, couple } = weddingConfig;
 
   return (
-    <section className="py-20 md:py-32 px-4 bg-transparent relative overflow-hidden">
+    <section className="py-8 md:py-32 px-4 bg-transparent relative overflow-hidden">
       {/* Background Soft Gold Radial Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#D4AF37]/8 blur-3xl pointer-events-none -z-10" />
 

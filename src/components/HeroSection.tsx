@@ -6,21 +6,27 @@ import { weddingConfig } from '../config/wedding';
 import { FloatingPetals } from './ui/FloatingPetals';
 
 const galleryImages = [
-  {
-    src: '/assets/gallary/engagement-portrait.png',
-    title: 'Engagement Portrait',
-    tamilTitle: 'நிச்சயதார்த்த தருணம்',
-  },
-  {
-    src: '/assets/gallary/engagement-selfie.png',
-    title: 'Cherished Moments',
-    tamilTitle: 'மகிழ்ச்சியான தருணங்கள்',
-  },
+
   {
     src: '/assets/gallary/selfie-bikeride.png',
     title: 'Sweet Journey Together',
     tamilTitle: 'இனிமையான பயணம்',
   },
+  {
+    src: '/assets/gallary/engagement-selfie.png',
+    title: 'Cherished Moments',
+    tamilTitle: 'மகிழ்ச்சியான தருணங்கள்',
+  },{
+    src: '/assets/gallary/engagement-portrait.png',
+    title: 'Engagement Portrait',
+    tamilTitle: 'நிச்சயதார்த்த தருணம்',
+  },
+  {
+    src: '/assets/gallary/acoffeedate.png',
+    title: 'A Coffee date',
+    tamilTitle: 'ஒரு காஃபி டேட்',
+  },
+  
 ];
 
 export const HeroSection: React.FC = () => {
@@ -152,7 +158,7 @@ export const HeroSection: React.FC = () => {
   };
 
   return (
-    <section className="relative min-h-[92vh] flex flex-col items-center justify-center pt-10 pb-20 md:pt-16 md:pb-28 px-4 overflow-hidden bg-transparent">
+    <section className="relative min-h-[92vh] flex flex-col items-center justify-center pt-8 pb-8 md:pt-16 md:pb-28 px-4 overflow-hidden bg-transparent">
       {/* Cinematic Film Grain & Texture Overlay */}
       <div className="absolute inset-0 cinematic-grain pointer-events-none opacity-25" />
 
@@ -415,17 +421,17 @@ export const HeroSection: React.FC = () => {
               whileTap={{ scale: 0.95 }}
               onClick={() => setShowVideoModal(true)}
               className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#C68A4C] bg-gradient-to-r from-[#8C4A15] via-[#A85D1E] to-[#7A3E10] hover:brightness-105 text-[#FFFDF8] shadow-md transition-all duration-300 group cursor-pointer"
-              title="Watch Couple Video"
+              title="Cherished Moments"
             >
               <span className="w-7 h-7 rounded-full bg-[#FAF0DC] text-[#8C4A15] flex items-center justify-center group-hover:scale-110 transition-transform shadow-xs">
                 <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
               </span>
               <div className="flex flex-col text-left leading-tight pr-1">
                 <span className="font-cinzel text-xs font-bold tracking-wider uppercase">
-                  Watch Couple Video
+                  Cherished Moments
                 </span>
                 <span className="font-tamil text-[10px] text-[#FAF0DC]/85 font-normal">
-                  மணமக்கள் வீடியோ பதிவு
+                  நெஞ்சில் நிறைந்த தருணங்கள்
                 </span>
               </div>
             </motion.button>

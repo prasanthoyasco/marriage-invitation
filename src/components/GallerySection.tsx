@@ -76,7 +76,7 @@ export const GallerySection: React.FC = () => {
   }, [activePhotoIndex, photos.length]);
 
   return (
-    <section className="py-20 md:py-32 px-4 bg-transparent relative">
+    <section className="py-8 md:py-32 px-4 bg-transparent relative">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div

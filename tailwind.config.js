@@ -46,7 +46,7 @@ export default {
         garamond: ['"EB Garamond"', 'serif'],
         arizonia: ['"Arizonia"', 'cursive'],
         hindi: ['"Noto Serif Devanagari"', 'serif'],
-        tamil: ['"Noto Serif Tamil"', 'serif'],
+        tamil: ['"TMOTAPB_Ship"', '"Noto Serif Tamil"', 'serif'],
         sans: ['"Inter"', 'sans-serif'],
       },
       boxShadow: {

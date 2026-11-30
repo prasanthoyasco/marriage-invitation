@@ -29,7 +29,7 @@ export const WishesSection: React.FC = () => {
   const currentWish = wishes[currentIndex];
 
   return (
-    <section className="py-20 md:py-32 px-4 bg-transparent relative overflow-hidden">
+    <section className="py-8 md:py-32 px-4 bg-transparent relative overflow-hidden">
       <div className="max-w-4xl mx-auto text-center">
         {/* Header */}
         <motion.div
