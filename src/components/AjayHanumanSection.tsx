@@ -69,12 +69,12 @@ export const AjayHanumanSection: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
 
               {/* Sacred Badge */}
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none px-4 py-2 rounded-xl bg-black/60 backdrop-blur-md border border-[#C68A4C]/50">
+              {/* <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none px-4 py-2 rounded-xl bg-black/60 backdrop-blur-md border border-[#C68A4C]/50">
                 <span className="text-xs sm:text-sm font-tamil text-[#FFF8E7] font-semibold">
                   ஸ்ரீ ராமஜெயம் • என்றும் ஆசியுடன்
                 </span>
                 <span className="text-[#E0B278] text-xs">✦</span>
-              </div>
+              </div> */}
             </div>
           </div>
 
