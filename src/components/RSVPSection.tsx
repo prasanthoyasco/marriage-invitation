@@ -135,7 +135,7 @@ export const RSVPSection: React.FC = () => {
                 {successMessage}
               </p>
 
-              {/* Direct WhatsApp Share to Ajay */}
+              {/* Direct WhatsApp Share */}
               {directWhatsAppUrl && (
                 <div className="mb-6">
                   <a
@@ -145,7 +145,7 @@ export const RSVPSection: React.FC = () => {
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#ffffff] font-bold text-sm uppercase tracking-wide transition-all shadow-lg"
                   >
                     <MessageSquareShare className="w-4 h-4" />
-                    <span>Send RSVP to Ajay on WhatsApp</span>
+                    <span>Send RSVP on WhatsApp</span>
                   </a>
                 </div>
               )}

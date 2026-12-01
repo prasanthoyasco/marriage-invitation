@@ -59,14 +59,14 @@ export const CoupleSection: React.FC = () => {
         </motion.div>
 
         {/* Groom & Bride Editorial Profile Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-11 gap-6 sm:gap-8 items-center max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-11 gap-6 sm:gap-8 items-stretch max-w-4xl mx-auto">
           {/* Groom Card */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 bg-[#FFFDF8]/95 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-[0_15px_35px_rgba(74,36,10,0.1)] border-2 border-[#C68A4C]/60 text-center relative wedding-card"
+            className="md:col-span-5 bg-[#FFFDF8]/95 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-[0_15px_35px_rgba(74,36,10,0.1)] border-2 border-[#C68A4C]/60 text-center relative wedding-card flex flex-col justify-center"
           >
             <div className="mb-2 flex flex-col items-center">
 
@@ -86,16 +86,26 @@ export const CoupleSection: React.FC = () => {
               </p>
             )}
             <div className="w-16 h-[1px] bg-[#C68A4C]/60 mx-auto my-3" />
-            <div className="text-center space-y-1">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#8C4A15] font-bold block font-cormorant">
-                Parents • பெற்றோர்
-              </span>
-              <div className="font-cormorant text-md font-bold sm:text-base text-[#381F0D] leading-relaxed">
-                <p>{couple.groom.parents.father}</p>
-                <p>{couple.groom.parents.mother}</p>
-
+            {couple.groom.designation && (
+              <div className="text-center space-y-1">
+                <span className="text-xs sm:text-sm uppercase tracking-[0.18em] text-[#8C4A15] font-bold block font-cormorant">
+                  {couple.groom.designation.role}
+                </span>
+                <p className="font-cormorant text-base sm:text-lg font-bold text-[#381F0D] leading-snug">
+                  {couple.groom.designation.organization}
+                </p>
+                {couple.groom.designation.website && (
+                  <a
+                    href={couple.groom.designation.websiteUrl || `https://${couple.groom.designation.website}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block font-cormorant text-sm sm:text-base font-semibold text-[#7A3E10] hover:text-[#381F0D] underline decoration-[#C68A4C]/70 underline-offset-4 transition-colors pt-0.5"
+                  >
+                    {couple.groom.designation.website}
+                  </a>
+                )}
               </div>
-            </div>
+            )}
           </motion.div>
 
           {/* "With" Calligraphic Connector */}
@@ -117,7 +127,7 @@ export const CoupleSection: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5 bg-[#FFFDF8]/95 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-[0_15px_35px_rgba(74,36,10,0.1)] border-2 border-[#C68A4C]/60 text-center relative wedding-card"
+            className="md:col-span-5 bg-[#FFFDF8]/95 backdrop-blur-md p-8 sm:p-10 rounded-2xl shadow-[0_15px_35px_rgba(74,36,10,0.1)] border-2 border-[#C68A4C]/60 text-center relative wedding-card flex flex-col justify-center"
           >
             <div className="mb-2 flex flex-col items-center">
 
@@ -137,16 +147,26 @@ export const CoupleSection: React.FC = () => {
               </p>
             )}
             <div className="w-16 h-[1px] bg-[#C68A4C]/60 mx-auto my-3" />
-            <div className="text-center space-y-1">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[#8C4A15] font-bold block font-cormorant">
-                Parents • பெற்றோர்
-              </span>
-              <div className="font-cormorant text-md font-bold sm:text-base text-[#381F0D] leading-relaxed">
-                <p>{couple.bride.parents.father}</p>
-                <p>{couple.bride.parents.mother}</p>
-
+            {couple.bride.designation && (
+              <div className="text-center space-y-1">
+                <span className="text-xs sm:text-sm uppercase tracking-[0.18em] text-[#8C4A15] font-bold block font-cormorant">
+                  {couple.bride.designation.role}
+                </span>
+                <p className="font-cormorant text-base sm:text-lg font-bold text-[#381F0D] leading-snug">
+                  {couple.bride.designation.organization}
+                </p>
+                {couple.bride.designation.website && (
+                  <a
+                    href={couple.bride.designation.websiteUrl || `https://${couple.bride.designation.website}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block font-cormorant text-sm sm:text-base font-semibold text-[#7A3E10] hover:text-[#381F0D] underline decoration-[#C68A4C]/70 underline-offset-4 transition-colors pt-0.5"
+                  >
+                    {couple.bride.designation.website}
+                  </a>
+                )}
               </div>
-            </div>
+            )}
           </motion.div>
         </div>
       </div>

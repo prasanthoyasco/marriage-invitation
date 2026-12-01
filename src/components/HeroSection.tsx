@@ -6,20 +6,15 @@ import { weddingConfig } from '../config/wedding';
 import { FloatingPetals } from './ui/FloatingPetals';
 
 const galleryImages = [
-
+  {
+    src: '/assets/gallary/our-version-of-modha-rathiri.png',
+    title: 'Our Version of Modha Rathiri',
+    tamilTitle: 'எங்களின் தருணம்',
+  },
   {
     src: '/assets/gallary/selfie-bikeride.png',
     title: 'Sweet Journey Together',
     tamilTitle: 'இனிமையான பயணம்',
-  },
-  {
-    src: '/assets/gallary/engagement-selfie.png',
-    title: 'Cherished Moments',
-    tamilTitle: 'மகிழ்ச்சியான தருணங்கள்',
-  }, {
-    src: '/assets/gallary/engagement-portrait.png',
-    title: 'Engagement Portrait',
-    tamilTitle: 'நிச்சயதார்த்த தருணம்',
   },
   {
     src: '/assets/gallary/acoffeedate.png',
@@ -27,11 +22,15 @@ const galleryImages = [
     tamilTitle: 'ஒரு காஃபி டேட்',
   },
   {
-    src: '/assets/gallary/our-version-of-modha-rathiri.png',
-    title: 'Our Version of Modha Rathiri',
-    tamilTitle: 'எங்களின் தருணம்',
+    src: '/assets/gallary/engagement-selfie.png',
+    title: 'Cherished Moments',
+    tamilTitle: 'மகிழ்ச்சியான தருணங்கள்',
   },
-
+  {
+    src: '/assets/gallary/engagement-portrait.png',
+    title: 'Engagement Portrait',
+    tamilTitle: 'நிச்சயதார்த்த தருணம்',
+  },
 ];
 
 export const HeroSection: React.FC = () => {

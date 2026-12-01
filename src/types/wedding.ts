@@ -6,6 +6,12 @@ export interface CouplePerson {
   labelTamil?: string;
   nameTransliteration?: string;
   role: 'Groom' | 'Bride';
+  designation?: {
+    role: string;
+    organization: string;
+    website?: string;
+    websiteUrl?: string;
+  };
   parents: {
     father: string;
     mother: string;
@@ -167,6 +173,7 @@ export interface WeddingConfig {
   rsvp: {
     enabled: boolean;
     targetWhatsApp?: string;
+    googleSheetsUrl?: string;
     coordinators: RSVPCoordinator[];
   };
   reminder: {

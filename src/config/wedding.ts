@@ -63,6 +63,12 @@ export const weddingConfig: WeddingConfig = {
       labelTamil: "",
       nameTransliteration: "மதுபிரசாத் R",
       role: "Groom",
+      designation: {
+        role: "Financial Advisor",
+        organization: "Co-Founder, Madhura Financial Solutions",
+        website: "www.madhurafis.com",
+        websiteUrl: "https://www.madhurafis.com"
+      },
 
       parents: {
         father: "LATE Ramu NS",
@@ -78,6 +84,10 @@ export const weddingConfig: WeddingConfig = {
       labelTamil: "",
       nameTransliteration: "பிரியதர்ஷினி J",
       role: "Bride",
+      designation: {
+        role: "Software Developer",
+        organization: "The Hindu (THG Publishing Pvt. Ltd.)"
+      },
 
       parents: {
         father: "LATE Jeyaram",
@@ -254,6 +264,8 @@ export const weddingConfig: WeddingConfig = {
   rsvp: {
     enabled: true,
     targetWhatsApp: "918778614319",
+    googleSheetsUrl:
+      "https://script.google.com/macros/s/AKfycbz5f_vJrq1IxXb06lYdDT835u4193v1VQhvpNuHbikXjHTUpOhRqZ098GpQSD2Q1LLNkA/exec",
     coordinators: [
       {
         name: "Madhuprasath",
