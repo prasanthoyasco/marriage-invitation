@@ -4,11 +4,17 @@ import { weddingConfig } from '../config/wedding';
 
 interface AudioControllerProps {
   autoPlayTrigger?: boolean;
+  isDucked?: boolean;
 }
 
-export const AudioController: React.FC<AudioControllerProps> = ({ autoPlayTrigger }) => {
+export const AudioController: React.FC<AudioControllerProps> = ({
+  autoPlayTrigger,
+  isDucked = false,
+}) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const mutedByVideoRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isMutedByVideo, setIsMutedByVideo] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
   useEffect(() => {
@@ -60,9 +66,34 @@ export const AudioController: React.FC<AudioControllerProps> = ({ autoPlayTrigge
     }
   }, [autoPlayTrigger, hasInteracted]);
 
+  // Temporarily mute site audio while the couple dance video plays,
+  // and restore it once the video stops/ends — only if the site song was playing beforehand.
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isDucked) {
+      if (!audio.paused && !audio.muted) {
+        audio.muted = true;
+        mutedByVideoRef.current = true;
+        setIsMutedByVideo(true);
+      }
+    } else if (mutedByVideoRef.current) {
+      audio.muted = false;
+      mutedByVideoRef.current = false;
+      setIsMutedByVideo(false);
+    }
+  }, [isDucked]);
+
   const toggleAudio = () => {
     if (!audioRef.current) return;
     setHasInteracted(true);
+
+    if (mutedByVideoRef.current) {
+      audioRef.current.muted = false;
+      mutedByVideoRef.current = false;
+      setIsMutedByVideo(false);
+    }
 
     if (isPlaying) {
       audioRef.current.pause();
@@ -76,11 +107,13 @@ export const AudioController: React.FC<AudioControllerProps> = ({ autoPlayTrigge
     }
   };
 
+  const isAudible = isPlaying && !isMutedByVideo;
+
   return (
     <aside aria-label="Audio player" className="fixed bottom-6 right-6 z-40">
       <div className="relative flex items-center gap-2">
         {/* Playing audio title pill */}
-        {isPlaying && (
+        {isAudible && (
           <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFDF8]/95 backdrop-blur-md border border-[#C68A4C] text-[#381F0D] text-xs font-serif shadow-xl animate-fade-in font-tamil font-bold">
             <Music className="w-3.5 h-3.5 text-[#8C4A15] animate-bounce" />
             <span>{weddingConfig.audio.title}</span>
@@ -90,14 +123,14 @@ export const AudioController: React.FC<AudioControllerProps> = ({ autoPlayTrigge
         <button
           type="button"
           onClick={toggleAudio}
-          aria-label={isPlaying ? 'இசையை நிறுத்த' : 'இசையை ஒலிக்க'}
-          title={isPlaying ? 'இசையை நிறுத்த' : 'இசையை ஒலிக்க'}
-          className={`relative group flex items-center justify-center w-14 h-14 rounded-full backdrop-blur-md transition-all duration-300 shadow-xl border ${isPlaying
+          aria-label={isAudible ? 'இசையை நிறுத்த' : 'இசையை ஒலிக்க'}
+          title={isAudible ? 'இசையை நிறுத்த' : 'இசையை ஒலிக்க'}
+          className={`relative group flex items-center justify-center w-14 h-14 rounded-full backdrop-blur-md transition-all duration-300 shadow-xl border ${isAudible
               ? 'bg-[#FFFDF8] border-2 border-[#C68A4C] text-[#8C4A15] ring-2 ring-[#C68A4C]/40 shadow-[#C68A4C]/30'
               : 'bg-[#FAF0DC] border border-[#C68A4C]/60 text-[#5C2D0C] hover:text-[#381F0D]'
             }`}
         >
-          {isPlaying ? (
+          {isAudible ? (
             <>
               {/* Subtle expanding soundwaves ring */}
               <span className="absolute -inset-1.5 rounded-full border border-[#C68A4C]/50 animate-ping pointer-events-none opacity-30" />

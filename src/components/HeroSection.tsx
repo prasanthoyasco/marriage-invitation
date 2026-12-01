@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { Sparkles, Eye, X, Film, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import ReactPlayer from 'react-player';
@@ -33,13 +33,30 @@ const galleryImages = [
   },
 ];
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onCoupleVideoPlayChange?: (playing: boolean) => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onCoupleVideoPlayChange }) => {
   const { couple, invocation, dates } = weddingConfig;
   const [showLightbox, setShowLightbox] = useState(false);
   const [showAnimeModal, setShowAnimeModal] = useState(false);
   const [showVideoModal, setShowVideoModal] = useState(false);
   const [currentGalleryIndex, setCurrentGalleryIndex] = useState(0);
   const [galleryDirection, setGalleryDirection] = useState(0);
+
+  // Ensure site audio unmutes whenever the video modal closes or unmounts
+  useEffect(() => {
+    if (!showVideoModal) {
+      onCoupleVideoPlayChange?.(false);
+    }
+  }, [showVideoModal, onCoupleVideoPlayChange]);
+
+  useEffect(() => {
+    return () => {
+      onCoupleVideoPlayChange?.(false);
+    };
+  }, [onCoupleVideoPlayChange]);
 
   const animeVideoSrc = couple.animeVideo || '/assets/images/couple-namaste.gif';
 
@@ -613,6 +630,10 @@ export const HeroSection: React.FC = () => {
                   width="100%"
                   height="100%"
                   playsInline
+                  onPlay={() => onCoupleVideoPlayChange?.(true)}
+                  onPause={() => onCoupleVideoPlayChange?.(false)}
+                  onEnded={() => onCoupleVideoPlayChange?.(false)}
+                  onError={() => onCoupleVideoPlayChange?.(false)}
                 />
               </div>
 

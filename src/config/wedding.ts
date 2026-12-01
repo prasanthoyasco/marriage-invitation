@@ -19,7 +19,7 @@ export const weddingConfig: WeddingConfig = {
   },
 
   audio: {
-    src: "/assets/audio/malargal-keten.mp3",
+    src: "/assets/audio/Mangalyam-Tantunanena.mp3",
     fallbackSrc: "/assets/audio/mangalam-shlok.mp3",
     title: "🎶",
     loop: true
