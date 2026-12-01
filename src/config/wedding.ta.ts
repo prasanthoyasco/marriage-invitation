@@ -177,9 +177,9 @@ export const weddingConfig: WeddingConfig = {
 
   devotionalBlessing: {
     enabled: true,
-    title: "ஸ்ரீ அனுமன் இதயத்தில் தெய்வீக தம்பதியர்",
-    tamilTitle: "ராம பக்தன் ஸ்ரீ அனுமன் ஆசி",
-    subtitle: "Ajay as Lord Hanuman Revealing the Couple in His Heart",
+    title: "LOVE IS IN THE AIR...\nAND BROTHER IS HOLDING IT!",
+    tamilTitle: "The Ultimate Wedding Support System!",
+    subtitle: "The Ultimate Wedding Support System!",
     image: "/assets/images/ajay-hanuman.gif",
     gif: "/assets/images/ajay-hanuman.gif",
     caption:

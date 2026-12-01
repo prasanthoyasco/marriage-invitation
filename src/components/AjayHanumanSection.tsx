@@ -26,22 +26,17 @@ export const AjayHanumanSection: React.FC = () => {
         >
           <div className="inline-flex items-center gap-3 px-5 py-2 rounded-2xl border border-[#C68A4C]/50 bg-[#FAF0DC] mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#8C4A15]" />
-            <div className="flex flex-col items-center leading-tight">
-              <span className="font-tamil text-xs sm:text-sm text-[#7A3E10] font-bold">
-                தெய்வீக ஆசீர்வாதம்
-              </span>
-              <span className="font-cormorant text-[11px] sm:text-xs text-[#8C4A15] uppercase tracking-widest font-bold">
-                Divine Blessings
-              </span>
-            </div>
+            <span className="font-cormorant text-xs sm:text-sm text-[#7A3E10] uppercase tracking-[0.2em] font-bold">
+              Brother Duty Activated
+            </span>
             <Sparkles className="w-3.5 h-3.5 text-[#8C4A15]" />
           </div>
 
-          <h2 className="font-cinzel text-2xl sm:text-4xl md:text-5xl text-[#381F0D] font-bold tracking-wide uppercase drop-shadow-sm">
+          <h2 className="font-cinzel text-2xl sm:text-4xl md:text-5xl text-[#381F0D] font-bold tracking-wide uppercase drop-shadow-sm whitespace-pre-line leading-tight">
             {devotionalBlessing.title}
           </h2>
 
-          <p className="font-tamil text-base sm:text-xl text-[#5C3B24] mt-2 font-medium">
+          <p className="font-cormorant text-lg sm:text-2xl text-[#5C3B24] mt-2 font-semibold">
             {devotionalBlessing.tamilTitle}
           </p>
 

@@ -176,9 +176,9 @@ export const weddingConfig: WeddingConfig = {
 
   devotionalBlessing: {
     enabled: true,
-    title: "Divine Couple in the Heart of Lord Hanuman",
-    tamilTitle: "Blessings of Devotee Lord Hanuman",
-    subtitle: "Ajay as Lord Hanuman Revealing the Couple in His Heart",
+    title: "LOVE IS IN THE AIR...\nAND BROTHER IS HOLDING IT!",
+    tamilTitle: "The Ultimate Wedding Support System!",
+    subtitle: "The Ultimate Wedding Support System!",
     image: "/assets/images/ajay-hanuman.gif",
     gif: "/assets/images/ajay-hanuman.gif",
     caption:
