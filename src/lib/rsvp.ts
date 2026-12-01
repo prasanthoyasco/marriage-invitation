@@ -98,15 +98,24 @@ export function createWhatsAppRsvpUrl(targetPhone: string, data: RSVPFormData): 
   return `https://wa.me/${cleanTarget}?text=${encodeURIComponent(message)}`;
 }
 
-export async function submitRSVP(data: RSVPFormData, targetWhatsApp?: string): Promise<RSVPResponse> {
-  // 1. Validation in Tamil/English
+export function validateRSVP(data: RSVPFormData): string | null {
   if (!data.familyName || data.familyName.trim().length < 2) {
-    throw new Error("தயவுசெய்து உங்கள் குடும்பப் பெயரை உள்ளிடவும் (Please enter family name).");
+    return "தயவுசெய்து உங்கள் குடும்பப் பெயரை உள்ளிடவும் (Please enter family name).";
   }
 
   const cleanPhone = data.whatsapp.replace(/[^0-9+]/g, '');
   if (cleanPhone.length < 8) {
-    throw new Error("தயவுசெய்து சரியான வாட்ஸ்அப் எண்ணை உள்ளிடவும் (Please enter valid WhatsApp number).");
+    return "தயவுசெய்து சரியான வாட்ஸ்அப் எண்ணை உள்ளிடவும் (Please enter valid WhatsApp number).";
+  }
+
+  return null;
+}
+
+export async function submitRSVP(data: RSVPFormData, targetWhatsApp?: string): Promise<RSVPResponse> {
+  // 1. Validation in Tamil/English
+  const validationError = validateRSVP(data);
+  if (validationError) {
+    throw new Error(validationError);
   }
 
   const payload = {
@@ -145,6 +154,7 @@ export async function submitRSVP(data: RSVPFormData, targetWhatsApp?: string): P
         },
         body: JSON.stringify(sheetsPayload),
         redirect: 'follow',
+        keepalive: true,
         signal: controller.signal
       });
 

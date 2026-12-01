@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle, AlertCircle, Loader2, Send, MessageSquareShare, Users } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { submitRSVP, createWhatsAppRsvpUrl, AttendanceStatus } from '../lib/rsvp';
+import { submitRSVP, createWhatsAppRsvpUrl, validateRSVP, AttendanceStatus } from '../lib/rsvp';
 import { weddingConfig } from '../config/wedding';
 
 export const RSVPSection: React.FC = () => {
@@ -18,8 +18,7 @@ export const RSVPSection: React.FC = () => {
 
   const targetPhone = weddingConfig.rsvp.targetWhatsApp || weddingConfig.contactAjay.whatsappNumber;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const saveAndConfirmRSVP = async () => {
     setError(null);
     setLoading(true);
 
@@ -61,6 +60,36 @@ export const RSVPSection: React.FC = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await saveAndConfirmRSVP();
+  };
+
+  const handleDirectWhatsApp = async () => {
+    if (!targetPhone || loading) return;
+
+    const formData = {
+      familyName,
+      whatsapp,
+      attendance,
+      guestCount,
+      notes
+    };
+
+    const validationError = validateRSVP(formData);
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
+    // Open WhatsApp synchronously inside the click gesture so mobile/Safari popup blockers don't block it
+    const waUrl = createWhatsAppRsvpUrl(targetPhone, formData);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+    // Simultaneously record the RSVP in Google Sheets (uses keepalive: true so mobile app-switch won't cancel it)
+    await saveAndConfirmRSVP();
   };
 
   const handleReset = () => {
@@ -324,23 +353,17 @@ export const RSVPSection: React.FC = () => {
                   )}
                 </button>
 
-                {/* Direct WhatsApp Quick-Send Button */}
+                {/* Direct WhatsApp Quick-Send Button (also saves to Google Sheets) */}
                 {targetPhone && (
-                  <a
-                    href={createWhatsAppRsvpUrl(targetPhone, {
-                      familyName: familyName || 'Family',
-                      whatsapp: whatsapp || '-',
-                      attendance,
-                      guestCount,
-                      notes
-                    })}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl border border-[#25D366]/60 bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#1b6b33] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-xs"
+                  <button
+                    type="button"
+                    disabled={loading}
+                    onClick={handleDirectWhatsApp}
+                    className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl border border-[#25D366]/60 bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#1b6b33] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-xs disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <MessageSquareShare className="w-4 h-4 text-[#25D366]" />
                     <span>Send RSVP Directly via WhatsApp</span>
-                  </a>
+                  </button>
                 )}
               </div>
             </form>
