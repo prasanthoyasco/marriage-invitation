@@ -18,7 +18,6 @@ import { FloatingPetals } from './components/ui/FloatingPetals';
 
 export function App() {
   const [hasOpened, setHasOpened] = useState(false);
-  const [isCoupleVideoPlaying, setIsCoupleVideoPlaying] = useState(false);
 
   const handleOpenInvitation = () => {
     setHasOpened(true);
@@ -46,12 +45,12 @@ export function App() {
       <OpeningCover isOpen={hasOpened} onOpen={handleOpenInvitation} />
 
       {/* 2. Floating Background Audio Controller (Malargal Keten Song) */}
-      <AudioController autoPlayTrigger={hasOpened} isDucked={isCoupleVideoPlaying} />
+      <AudioController autoPlayTrigger={hasOpened} />
 
       {/* 3. Main Wedding Invitation Content */}
       <main className="relative z-10">
         {/* Hero Section with Lord Ganesha, Sanskrit Mantra, Couple Names & 1st Invitation Card */}
-        <HeroSection onCoupleVideoPlayChange={setIsCoupleVideoPlaying} />
+        <HeroSection />
 
         {/* Tamil Sangam Love Slogan (Kurunthokai 40) */}
         <TamilSloganSection />
