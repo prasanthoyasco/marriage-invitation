@@ -19,14 +19,14 @@ export const CoupleSection: React.FC = () => {
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="text-center mb-16 sm:mb-20"
         >
-          <span className="font-tamil text-base sm:text-lg text-[#7A3E10] font-semibold block mb-2">
+          {/* <span className="font-tamil text-base sm:text-lg text-[#7A3E10] font-semibold block mb-2">
             {invocation.blessings.intro}
-          </span>
+          </span> */}
           <div className="mb-4 flex flex-col items-center">
-            <span className="font-tamil text-xs sm:text-sm text-[#8C4A15] tracking-widest uppercase font-bold block">
+            <span className="font-tamil text-base sm:text-lg text-[#8C4A15] tracking-widest uppercase font-bold block mb-1">
               பெரியோர்களின் ஆசியுடன்
             </span>
-            <span className="font-cormorant text-xs text-[#7A3E10] tracking-[0.2em] uppercase font-semibold mt-0.5 block">
+            <span className="font-cormorant text-xs text-[#7A3E10] tracking-[0.2em] uppercase font-semibold my-1 block">
               Blessings of Elders
             </span>
           </div>

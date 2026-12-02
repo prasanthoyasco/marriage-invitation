@@ -90,7 +90,7 @@ export const weddingConfig: WeddingConfig = {
       },
 
       parents: {
-        father: "LATE Jeyaram",
+        father: "LATE Jeyaram R",
         mother: "Punithavathi S"
       }
     }
