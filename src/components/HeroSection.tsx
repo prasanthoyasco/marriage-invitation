@@ -610,7 +610,7 @@ export const HeroSection: React.FC = () => {
                   src="/assets/video/coupledance_landscape.mp4"
                   playing={true}
                   muted={true}
-                  controls={true}
+                  controls={false}
                   width="100%"
                   height="100%"
                   playsInline
