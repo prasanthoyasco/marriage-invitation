@@ -121,7 +121,7 @@ export const weddingConfig: WeddingConfig = {
 
       elders: [
         "Late Mr. Ramu NS & Ms.  Punitha C",
-        "Late Mr. Jeyaram & Ms.Punithavathi S"
+        "Late Mr. Jeyaram R & Ms.Punithavathi S"
       ],
 
       invitationNote:
