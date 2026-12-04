@@ -245,13 +245,13 @@ export const RSVPSection: React.FC = () => {
                     You can expect our family by:
                   </span>
                 </label>
-                <div className="grid grid-cols-5 gap-2">
+                <div className="flex flex-wrap sm:grid sm:grid-cols-5 gap-2">
                   {['1', '2', '3', '4', '5+'].map((num) => (
                     <button
                       key={num}
                       type="button"
                       onClick={() => setGuestCount(num)}
-                      className={`py-2.5 rounded-xl border text-sm font-bold transition-all ${guestCount === num
+                      className={`flex-1 min-w-[92px] sm:min-w-0 px-2.5 py-2.5 rounded-xl border text-sm font-bold whitespace-nowrap transition-all ${guestCount === num
                           ? 'bg-gradient-to-r from-[#8C4A15] to-[#7A3E10] text-[#FFFDF8] border-[#8C4A15] shadow-md scale-105'
                           : 'bg-[#FAF0DC] text-[#5C2D0C] border-[#C68A4C]/40 hover:border-[#8C4A15]'
                         }`}
