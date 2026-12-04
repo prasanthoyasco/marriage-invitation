@@ -1,6 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Calendar, Clock, Navigation, Sparkles, Play, Pause, Volume2, VolumeX, Film } from 'lucide-react';
+import { MapPin, Calendar, Clock, Navigation, Sparkles } from 'lucide-react';
 import { WeddingEvent } from '../types/wedding';
 
 interface EventCardProps {
@@ -14,26 +14,14 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
   const isReception = event.id === 'reception';
 
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
   const [videoError, setVideoError] = useState(false);
 
-  const toggleVideoPlay = () => {
-    if (!videoRef.current) return;
-    if (videoRef.current.paused) {
-      videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
-    } else {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const toggleMute = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!videoRef.current) return;
-    videoRef.current.muted = !isMuted;
-    setIsMuted(!isMuted);
-  };
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !event.video || videoError) return;
+    video.muted = true;
+    video.play().catch(() => {});
+  }, [event.video, videoError]);
 
   return (
     <motion.article
@@ -70,56 +58,19 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
           }`}
         >
           {event.video && !videoError ? (
-            <div className="relative w-full h-full group" onClick={toggleVideoPlay}>
+            <div className="relative w-full h-full overflow-hidden">
               <video
                 ref={videoRef}
                 src={event.video}
-                poster={event.videoPoster || event.image}
-                playsInline
+                autoPlay
                 loop
-                muted={isMuted}
+                muted
+                playsInline
+                preload="auto"
                 onError={() => setVideoError(true)}
-                className="w-full h-full object-cover object-center cursor-pointer select-none"
+                className="w-full h-full object-cover object-center select-none pointer-events-none"
               />
-
-              {/* Video Play / Pause Overlay Button */}
-              <div
-                className={`absolute inset-0 flex items-center justify-center bg-black/35 backdrop-blur-[1px] transition-opacity duration-300 ${
-                  isPlaying ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-label={isPlaying ? "Pause video" : "Play video"}
-                  className="w-16 h-16 rounded-full bg-[#D4AF37]/90 text-[#1E0308] flex items-center justify-center shadow-2xl hover:scale-110 transition-transform"
-                >
-                  {isPlaying ? (
-                    <Pause className="w-8 h-8 fill-current" />
-                  ) : (
-                    <Play className="w-8 h-8 fill-current ml-1" />
-                  )}
-                </button>
-              </div>
-
-              {/* Top Video Tag */}
-              <div className="absolute top-3 left-3 flex items-center gap-2 pointer-events-none">
-                <div className="px-3.5 py-1.5 rounded-full bg-[#FFFDF8]/90 backdrop-blur-md border border-[#C68A4C] flex items-center gap-1.5 shadow-lg">
-                  <Film className="w-3.5 h-3.5 text-[#8C4A15]" />
-                  <span className="text-xs font-semibold tracking-wider text-[#381F0D]">
-                    {event.videoDurationText || "Video Clip"}
-                  </span>
-                </div>
-              </div>
-
-              {/* Audio Mute/Unmute Toggle on Video */}
-              <button
-                type="button"
-                onClick={toggleMute}
-                aria-label={isMuted ? "Unmute video" : "Mute video"}
-                className="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-black/85 transition-colors z-20"
-              >
-                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-              </button>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/15 pointer-events-none" />
             </div>
           ) : (
             <motion.div

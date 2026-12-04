@@ -146,7 +146,7 @@ export const weddingConfig: WeddingConfig = {
       address: "Sri Ranganayaki Kalyana Mandapam, Nanganallur, Chennai",
       mapsUrl: "https://maps.google.com/?q=Sri+Ranganayaki+Kalyana+Mandapam+Nanganallur+Chennai",
       image: "/assets/images/event-wedding.png",
-      video: "",
+      video: "/assets/video/coupledance_landscape_reception.mp4",
       videoPoster: "/assets/images/event-wedding.png",
       videoDurationText: "Couple Dance"
     },
