@@ -13,18 +13,53 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
   const isMuhurtham = event.id === 'muhurtham';
   const isReception = event.id === 'reception';
 
+  const cardRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const isInViewRef = useRef(false);
   const [videoError, setVideoError] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !event.video || videoError) return;
+    const card = cardRef.current;
+    if (!video || !card || !event.video || videoError) return;
+
     video.muted = true;
-    video.play().catch(() => {});
+    video.preload = 'auto';
+    if (video.readyState < 2) {
+      video.load();
+    }
+
+    const handleCanPlay = () => {
+      if (isInViewRef.current) {
+        video.play().catch(() => {});
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInViewRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    video.addEventListener('canplay', handleCanPlay);
+    observer.observe(card);
+
+    return () => {
+      video.removeEventListener('canplay', handleCanPlay);
+      observer.disconnect();
+      video.pause();
+    };
   }, [event.video, videoError]);
 
   return (
     <motion.article
+      ref={cardRef}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -62,7 +97,6 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
               <video
                 ref={videoRef}
                 src={event.video}
-                autoPlay
                 loop
                 muted
                 playsInline
