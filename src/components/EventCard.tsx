@@ -121,21 +121,6 @@ export const EventCard: React.FC<EventCardProps> = ({ event, index }) => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 pointer-events-none" />
             </motion.div>
           )}
-
-          {/* Muhurtham Sacred Badge */}
-          {isMuhurtham && (
-            <div className="absolute top-3 right-3 pointer-events-none px-3.5 py-1.5 bg-[#FAF0DC]/95 backdrop-blur-md rounded-full border border-[#C68A4C] shadow-lg flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#8C4A15] animate-spin" style={{ animationDuration: '6s' }} />
-              <div className="flex flex-col text-right leading-tight">
-                <span className="text-xs font-cormorant font-bold uppercase tracking-wider text-[#5C2D0C]">
-                  Sacred Mangalyadharanam
-                </span>
-                <span className="text-[10px] font-tamil text-[#8C4A15] font-medium">
-                  மாங்கல்ய தாரணம் • கெட்டிமேளம்
-                </span>
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Storytelling & Logistics Content */}
